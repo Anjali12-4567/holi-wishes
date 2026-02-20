@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Holi</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+text-align:center;
+background:linear-gradient(135deg,#ff6b6b 0%,#ff4e50 25%,#f9d423 75%,#ffa502 100%);
+color:white;
+overflow:hidden;
+font-weight:500;
+}
+
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.active{display:flex;}
+
+img{
+width:180px;
+height:180px;
+border-radius:50%;
+border:8px solid rgba(255,255,255,0.9);
+object-fit:cover;
+margin-bottom:24px;
+box-shadow:0 16px 32px rgba(0,0,0,0.3);
+transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+img:hover{
+transform:scale(1.08);
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+button{
+padding:14px 32px;
+border:none;
+border-radius:35px;
+background:white;
+color:#ff4e50;
+font-size:16px;
+cursor:pointer;
+margin-top:20px;
+font-weight:700;
+letter-spacing:0.5px;
+box-shadow:0 8px 16px rgba(0,0,0,0.2);
+transition:all 0.3s ease;
+}
+
+button:hover{
+transform:translateY(-3px);
+box-shadow:0 12px 24px rgba(0,0,0,0.3);
+background:#fffacd;
+}
+
+button:active{
+transform:translateY(-1px);
+}
+
+input{
+padding:12px;
+border:none;
+border-radius:25px;
+width:220px;
+font-size:16px;
+text-align:center;
+margin-top:10px;
+}
+
+/* color dots */
+.colors span{
+position:absolute;
+width:15px;
+height:15px;
+border-radius:50%;
+animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+from{transform:translateY(-100px);}
+to{transform:translateY(100vh);}
+}
+
+/* VIDEO MODAL */
+.modal{
+display:none;
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.3);
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.modal-content{
+background:rgba(255,255,255,0.5);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+padding:24px;
+border-radius:20px;
+position:relative;
+width:420px;
+max-width:90vw;
+box-shadow:0 8px 32px rgba(0,0,0,0.15);
+border:1px solid rgba(255,255,255,0.6);
+}
+
+.modal-profile-img{
+width:120px;
+height:120px;
+border-radius:50%;
+border:5px solid white;
+object-fit:cover;
+margin:0 auto 16px auto;
+display:block;
+box-shadow:0 8px 16px rgba(0,0,0,0.2);
+}
+
+.close{
+position:absolute;
+right:12px;
+top:8px;
+font-size:28px;
+cursor:pointer;
+color:#333;
+background:none;
+border:none;
+padding:0;
+width:auto;
+height:auto;
+}
+
+video{
+width:100%;
+max-height:300px;
+border-radius:8px;
+display:block;
+margin-bottom:8px;
+}
+
+.video-error{
+	margin-top:0;
+	color:#600;
+	background:#ffdede;
+	padding:6px 8px;
+	border-radius:5px;
+	font-size:12px;
+	display:none;
+	line-height:1.4;
+}
+
+audio{
+	background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	border-radius:8px;
+}
+
+/* Page 1 specific styles */
+#page1{
+	background:linear-gradient(135deg,#ff6b6b 0%,#ff4e50 25%,#f9d423 75%,#ffa502 100%);
+}
+
+.page1-container{
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	animation:slideInUp 0.8s ease-out;
+}
+
+.page1-title{
+	font-size:56px;
+	margin:0 0 16px 0;
+	font-weight:800;
+	letter-spacing:2px;
+	text-shadow:0 4px 12px rgba(0,0,0,0.2);
+	animation:scaleIn 0.6s ease-out;
+}
+
+.page1-subtitle{
+	font-size:24px;
+	margin:0 0 12px 0;
+	font-weight:600;
+	opacity:0.95;
+	text-shadow:0 2px 8px rgba(0,0,0,0.15);
+}
+
+.page1-text{
+	font-size:16px;
+	margin:0 0 24px 0;
+	opacity:0.9;
+	letter-spacing:0.3px;
+}
+
+@keyframes slideInUp{
+	from{
+		opacity:0;
+		transform:translateY(30px);
+	}
+	to{
+		opacity:1;
+		transform:translateY(0);
+	}
+}
+
+@keyframes scaleIn{
+	from{
+		opacity:0;
+		transform:scale(0.9);
+	}
+	to{
+		opacity:1;
+		transform:scale(1);
+	}
+}
+
+/* WhatsApp Share Button - REMOVED */
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" src="music.mp3"></audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<div class="page1-container">
+<h1 class="page1-title">🌸 Happy Holi 🌸</h1>
+<img src="WhatsApp Image 2026-02-21 at 03.42.12.jpeg" alt="Profile">
+<h3 class="page1-subtitle">Warm wishes from Anjali</h3>
+<p class="page1-text">✨ Click below for your Holi surprise ✨</p>
+<button onclick="next()">Open Wish</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h2>Enter Your Name</h2>
+<input id="name" placeholder="Type your name">
+<button onclick="showWish()">See Wish</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h1 id="wish"></h1>
+<h2>🎉 Happy Holi 🎨</h2>
+<p>May your life be filled with colors of happiness!</p>
+<div class="colors" id="colors"></div>
+<button onclick="openVideo()">Play Video</button>
+</div>
+
+<!-- VIDEO POPUP -->
+<div id="videoModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeVideo()">×</span>
+<img src="WhatsApp Image 2026-02-21 at 03.42.12.jpeg" alt="Profile" class="modal-profile-img">
+<h3 style="margin:0 0 12px 0; font-size:16px; color:#333; font-weight:600;">🎬 Your Holi Special</h3>
+<video id="wishVideo" controls style="display:none;">
+	<source src="video.mp4" type="video/mp4">
+</video>
+<audio id="videoAudio" preload="none" controls style="width:100%; margin-bottom:8px;"></audio>
+<div id="videoError" class="video-error"></div>
+</div>
+</div>
+
+<script>
+
+function next(){
+document.getElementById("page1").classList.remove("active");
+document.getElementById("page2").classList.add("active");
+}
+
+function showWish(){
+
+let name=document.getElementById("name").value;
+if(name==="") name="Friend";
+
+document.getElementById("page2").classList.remove("active");
+document.getElementById("page3").classList.add("active");
+
+document.getElementById("wish").innerText="Dear "+name+",";
+
+document.getElementById("music").play();
+
+createColors();
+}
+
+function createColors(){
+const box=document.getElementById("colors");
+
+for(let i=0;i<60;i++){
+let s=document.createElement("span");
+
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*-100+"px";
+s.style.background=`hsl(${Math.random()*360},100%,50%)`;
+s.style.animationDuration=(2+Math.random()*3)+"s";
+
+box.appendChild(s);
+}
+}
+
+function openVideo(){
+let modal=document.getElementById("videoModal");
+let video=document.getElementById("wishVideo");
+
+modal.style.display="flex";
+
+// try to play and check whether the file actually contains a visible video track
+video.currentTime = 0;
+// once metadata loaded we can inspect videoWidth/videoHeight
+function checkVideoTrack(){
+	const errEl = document.getElementById('videoError');
+	// if videoWidth is 0, browser didn't detect a video track (audio-only) or codec unsupported
+	if(video.videoWidth === 0 || video.videoHeight === 0){
+		video.style.display = 'none';
+		if(errEl){
+			errEl.style.display = 'block';
+			errEl.textContent = 'No video detected. Playing audio only.';
+		}
+		try{ video.pause(); }catch(e){}
+		// attempt audio fallback
+		playAudioFallback();
+		return;
+	} else {
+		video.style.display = 'block';
+		if(errEl){ errEl.style.display = 'none'; }
+	}
+}
+
+if (video.readyState >= 1) {
+	// metadata already loaded
+	checkVideoTrack();
+}
+video.removeEventListener('loadedmetadata', checkVideoTrack);
+video.addEventListener('loadedmetadata', checkVideoTrack);
+
+const playPromise = video.play();
+if (playPromise && playPromise.catch){
+	playPromise.catch(function(err){
+		const errEl = document.getElementById('videoError');
+		if(errEl){
+			errEl.style.display = 'block';
+			errEl.textContent = 'Playback was blocked by the browser or failed to start. Click the play button inside the player or open the file directly.';
+			const link = document.createElement('a');
+			link.href = 'video.mp4';
+			link.target = '_blank';
+			link.textContent = ' Open video';
+			link.style.marginLeft = '6px';
+			errEl.appendChild(link);
+		}
+	});
+}
+}
+
+// Try to play only the audio track of the file as a fallback
+function playAudioFallback(){
+	try{ document.getElementById('music').pause(); }catch(e){}
+	const audio = document.getElementById('videoAudio');
+	const errEl = document.getElementById('videoError');
+	if(!audio) return;
+	audio.src = 'video.mp4';
+	audio.currentTime = 0;
+	const p = audio.play();
+	if(p && p.catch){
+		p.catch(function(e){
+			if(errEl){
+				errEl.style.display = 'block';
+				errEl.textContent = 'Unable to play audio fallback. Please open the file directly: ';
+				const a = document.createElement('a');
+				a.href = 'video.mp4';
+				a.target = '_blank';
+				a.textContent = 'Open video';
+				errEl.appendChild(a);
+			}
+		});
+	} else {
+		if(errEl){
+			errEl.style.display = 'block';
+			errEl.textContent = 'Playing audio fallback.';
+		}
+	}
+}
+
+function closeVideo(){
+let modal=document.getElementById("videoModal");
+let video=document.getElementById("wishVideo");
+
+modal.style.display="none";
+video.pause();
+video.currentTime=0;
+}
+
+</script>
+
+</body>
+</html>

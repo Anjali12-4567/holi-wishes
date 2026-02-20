@@ -1,0 +1,112 @@
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(45deg,#ff4e50,#f9d423);
+    color:white;
+}
+
+.page{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.active{ display:flex; }
+
+img{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    border:5px solid white;
+    object-fit:cover;
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4e50;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+input{
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    width:220px;
+    font-size:16px;
+    text-align:center;
+}
+
+/* color dots */
+.colors span{
+    position:absolute;
+    width:15px;
+    height:15px;
+    border-radius:50%;
+    animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+    from{ transform:translateY(-100px);}
+    to{ transform:translateY(100vh);}
+}
+
+/* Modal styles for video */
+.modal{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,0.75);
+    z-index:10000;
+}
+
+.modal-content{
+    position:relative;
+    max-width:90%;
+    padding:12px;
+}
+
+.modal video{
+    width:800px;
+    max-width:100%;
+    border-radius:8px;
+    display:block;
+}
+
+.modal .close{
+    position:absolute;
+    right:8px;
+    top:8px;
+    background:white;
+    border:none;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    font-size:20px;
+    line-height:1;
+    cursor:pointer;
+}
+
+#openVideoBtn{
+    margin-top:18px;
+}
+
+.video-error{
+    margin-top:8px;
+    color:#ffdddd;
+    background:rgba(0,0,0,0.4);
+    padding:8px 10px;
+    border-radius:6px;
+    font-size:14px;
+}
